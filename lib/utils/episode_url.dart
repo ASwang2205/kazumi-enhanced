@@ -1,0 +1,75 @@
+/// Resolves an episode `href` against [baseUrl] into the absolute URL stored
+/// as `pageUrl` and requested for playback.
+///
+/// - Blank input yields ''; unresolvable input is returned trimmed.
+/// - http(s) URLs on [baseUrl]'s host and port take its scheme.
+/// - Empty query and fragment are dropped; the path is kept as is.
+/// - Idempotent.
+///
+/// Compare results with [episodeUrlKey].
+String normalizeEpisodeUrl(String baseUrl, String raw) {
+  final trimmed = raw.trim();
+  if (trimmed.isEmpty) return '';
+
+  final rawUri = Uri.tryParse(trimmed);
+  final baseUri = Uri.tryParse(baseUrl.trim());
+  final hasValidBase =
+      baseUri != null && baseUri.hasScheme && baseUri.host.isNotEmpty;
+
+  Uri? resolved;
+  if (rawUri != null && rawUri.hasScheme && rawUri.host.isNotEmpty) {
+    resolved = rawUri;
+  } else if (hasValidBase) {
+    try {
+      resolved = baseUri.resolve(trimmed);
+    } catch (_) {
+      resolved = null;
+    }
+  }
+
+  if (resolved == null || resolved.host.isEmpty) {
+    return trimmed;
+  }
+
+  if (hasValidBase &&
+      _isHttpScheme(baseUri.scheme) &&
+      _isHttpScheme(resolved.scheme) &&
+      resolved.scheme != baseUri.scheme &&
+      resolved.host == baseUri.host &&
+      resolved.hasPort == baseUri.hasPort &&
+      (!resolved.hasPort || resolved.port == baseUri.port)) {
+    resolved = resolved.replace(scheme: baseUri.scheme);
+  }
+
+  final bool hasQuery = resolved.hasQuery && resolved.query.isNotEmpty;
+  final bool hasFragment =
+      resolved.hasFragment && resolved.fragment.isNotEmpty;
+
+  final normalized = Uri(
+    scheme: resolved.scheme,
+    host: resolved.host,
+    port: resolved.hasPort ? resolved.port : null,
+    path: resolved.path,
+    query: hasQuery ? resolved.query : null,
+    fragment: hasFragment ? resolved.fragment : null,
+  );
+
+  return normalized.toString();
+}
+
+/// Identity key for comparing [normalizeEpisodeUrl] results; ignores trailing
+/// slashes in the path.
+String episodeUrlKey(String url) {
+  int pathEnd = url.length;
+  for (final separator in const ['?', '#']) {
+    final index = url.indexOf(separator);
+    if (index >= 0 && index < pathEnd) pathEnd = index;
+  }
+  int end = pathEnd;
+  while (end > 0 && url[end - 1] == '/') {
+    end--;
+  }
+  return url.substring(0, end) + url.substring(pathEnd);
+}
+
+bool _isHttpScheme(String scheme) => scheme == 'http' || scheme == 'https';

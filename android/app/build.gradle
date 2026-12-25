@@ -1,0 +1,118 @@
+plugins {
+    id "com.android.application"
+    id "kotlin-android"
+    id "dev.flutter.flutter-gradle-plugin"
+}
+
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withReader('UTF-8') { reader ->
+        localProperties.load(reader)
+    }
+}
+
+def flutterVersionCode = localProperties.getProperty('flutter.versionCode')
+if (flutterVersionCode == null) {
+    flutterVersionCode = '1'
+}
+
+def flutterVersionName = localProperties.getProperty('flutter.versionName')
+if (flutterVersionName == null) {
+    flutterVersionName = '1.0'
+}
+
+android {
+    namespace "com.example.kazumi"
+    buildFeatures { buildConfig true }
+    compileSdk flutter.compileSdkVersion
+    // Use the highest NDK required by the native plugins. Newer NDKs remain
+    // backward compatible with plugins that declare an older version.
+    ndkVersion "28.2.13676358"
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = '17'
+    }
+
+    sourceSets {
+        main.java.srcDirs += 'src/main/kotlin'
+    }
+
+    defaultConfig {
+        applicationId "app.kazumi.enhanced"
+        // Flutter defaults to a superset. A lone JNI library in another ABI
+        // must not advertise a CPU for which libapp or libmpv was not built.
+        if (project.findProperty('split-per-abi')?.toString() != 'true') {
+            def targets = (project.findProperty('target-platform') ?: 'android-arm64,android-x64').toString().split(',')
+            def supported = ['android-arm64': 'arm64-v8a', 'android-x64': 'x86_64']
+            def wanted = targets.collect { supported[it] }.findAll { it != null }
+            if (wanted.isEmpty()) throw new GradleException('Kazumi Enhanced needs android-arm64 or android-x64')
+            ndk {
+                abiFilters.clear()
+                abiFilters.addAll(wanted)
+            }
+        }
+        minSdkVersion 29
+        targetSdkVersion flutter.targetSdkVersion
+        versionCode flutterVersionCode.toInteger()
+        versionName flutterVersionName
+    }
+
+    signingConfigs {
+        if (System.getenv("KE_KEYSTORE")) {
+            enhanced {
+                storeFile file(System.getenv("KE_KEYSTORE"))
+                storePassword System.getenv("KE_STORE_PASSWORD")
+                keyAlias System.getenv("KE_KEY_ALIAS")
+                keyPassword System.getenv("KE_KEY_PASSWORD")
+            }
+        }
+    }
+
+    buildTypes {
+        release {
+            // Local sideload builds use a development key; never embed a release key.
+            signingConfig = System.getenv("KE_KEYSTORE") ? signingConfigs.enhanced : signingConfigs.debug
+            proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
+        }
+    }
+
+    packaging {
+        jniLibs {
+            useLegacyPackaging = true
+        }
+    }
+}
+
+flutter {
+    source '../..'
+}
+
+dependencies {
+    def torrentVersion = "2.1.0-39"
+    implementation "org.libtorrent4j:libtorrent4j:$torrentVersion"
+    runtimeOnly "org.libtorrent4j:libtorrent4j-android-arm64:$torrentVersion"
+    runtimeOnly "org.libtorrent4j:libtorrent4j-android-x86_64:$torrentVersion"
+}
+
+// F-droid splits APKs by ABI, and requires different versionCode for each ABI.
+// For flutter version X.Y.Z, version code is X0Y0ZA, where A is the ABI code.
+// See:
+// * https://developer.android.com/build/gradle-tips
+// * https://developer.android.com/studio/build/configure-apk-splits
+// * https://gitlab.com/fdroid/fdroiddata/-/blob/master/metadata/im.nfc.nfsee.yml
+ext.abiCodes = ["armeabi-v7a": 1, "arm64-v8a": 2, "x86_64": 4]
+import com.android.build.OutputFile
+android.applicationVariants.all { variant ->
+    variant.outputs.each { output ->
+        def abiVersionCode = project.ext.abiCodes.get(output.getFilter(OutputFile.ABI))
+        if (abiVersionCode != null) {
+            output.versionCodeOverride = variant.versionCode * 10 + abiVersionCode
+        }
+    }
+}

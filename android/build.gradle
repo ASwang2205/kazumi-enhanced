@@ -1,0 +1,26 @@
+allprojects {
+    repositories {
+        google()
+        mavenCentral()
+    }
+}
+
+rootProject.buildDir = '../build'
+subprojects {
+    project.buildDir = "${rootProject.buildDir}/${project.name}"
+    // Align older Flutter plugins to the app compile SDK. No target/min SDK change.
+    pluginManager.withPlugin('com.android.library') {
+        androidComponents.finalizeDsl { dsl ->
+            if (dsl.compileSdk != null && dsl.compileSdk < 36) {
+                dsl.compileSdk = 36
+            }
+        }
+    }
+}
+subprojects {
+    project.evaluationDependsOn(':app')
+}
+
+tasks.register("clean", Delete) {
+    delete rootProject.buildDir
+}

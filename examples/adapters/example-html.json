@@ -1,0 +1,84 @@
+{
+  "payload": {
+    "schemaVersion": 1,
+    "adapterApi": 1,
+    "name": "离线 HTML 示例",
+    "id": "fixture-html",
+    "version": "1.0.0",
+    "description": "合成示例，只用于离线结构测试，不是可访问的站点。",
+    "author": "Kazumi Enhanced 示例",
+    "baseUrl": "https://catalog.example.invalid",
+    "permissions": {
+      "origins": [
+        "https://catalog.example.invalid"
+      ]
+    },
+    "search": {
+      "method": "GET",
+      "path": "/search",
+      "params": {
+        "q": "{keyword}"
+      },
+      "format": "html",
+      "item": ".release",
+      "fields": {
+        "title": {
+          "select": ".title",
+          "cleanup": [
+            "collapseSpace"
+          ]
+        },
+        "detailUrl": "a.details",
+        "size": ".size",
+        "seeders": ".seeds"
+      },
+      "empty": ".empty",
+      "pagination": {
+        "mode": "link",
+        "next": "a.next",
+        "limit": 8
+      }
+    },
+    "detail": {
+      "format": "html",
+      "fields": {
+        "magnet": "a.magnet",
+        "torrent": "a.torrent",
+        "fileNames": "li.file"
+      }
+    },
+    "settings": {
+      "cacheSeconds": 30,
+      "timeoutMs": 5000,
+      "retries": 0
+    },
+    "smokeQuery": "Fixture",
+    "changes": "仅用于离线演示。",
+    "fixtures": [
+      {
+        "results": "<article class=\"release\"><b class=\"title\">Fixture   Episode 1</b><a class=\"details\" href=\"/release/1\">详情</a><span class=\"size\">1.2 GiB</span><span class=\"seeds\">12</span></article><a class=\"next\" href=\"/search?q=Fixture&amp;page=2\">下一页</a>",
+        "titles": [
+          "Fixture Episode 1"
+        ],
+        "next": "https://catalog.example.invalid/search?q=Fixture&page=2",
+        "detail": "<a class=\"magnet\" href=\"magnet:?xt=urn:btih:0123456789abcdef0123456789abcdef01234567\">示例</a><a class=\"torrent\" href=\"/torrent/fixture.torrent\">另一链接</a><ul><li class=\"file\">Fixture Episode 1.mkv</li></ul>",
+        "fileNames": [
+          "Fixture Episode 1.mkv"
+        ],
+        "linkKind": "magnet",
+        "linkCount": 2
+      },
+      {
+        "results": "<article class=\"release\"><b class=\"title\">Fixture Episode 2</b><a class=\"details\" href=\"/release/2\">详情</a></article>",
+        "titles": [
+          "Fixture Episode 2"
+        ]
+      },
+      {
+        "results": "<p class=\"empty\">没有候选。</p>",
+        "titles": []
+      }
+    ]
+  },
+  "sha256": "2582457e222473fe9e3a9048b2918976d4dcceaa3b00942eba4179f0be266397"
+}

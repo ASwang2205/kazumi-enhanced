@@ -1,0 +1,55 @@
+{
+  "payload": {
+    "schemaVersion": 1,
+    "adapterApi": 1,
+    "id": "fixture-json",
+    "name": "离线 JSON 示例",
+    "description": "合成示例，只用于离线结构测试，不访问实际索引。",
+    "author": "Kazumi Enhanced 示例",
+    "version": "1.0.0",
+    "baseUrl": "https://api.example.invalid",
+    "permissions": {
+      "origins": [
+        "https://api.example.invalid"
+      ]
+    },
+    "search": {
+      "method": "POST",
+      "path": "/api/search",
+      "format": "json",
+      "params": {
+        "query": "{keyword}",
+        "from": "{cursor}",
+        "ep": "{episodeIndex}"
+      },
+      "item": "$.data.items",
+      "fields": {
+        "title": "$.label",
+        "size": "$.bytes",
+        "magnet": "$.links[0].href",
+        "torrent": "$.torrent"
+      },
+      "pagination": {
+        "mode": "cursor",
+        "next": "$.data.cursor"
+      }
+    },
+    "smokeQuery": "Fixture",
+    "fixtures": [
+      {
+        "results": "{\"data\":{\"items\":[{\"label\":\"JSON Episode 1\",\"bytes\":4096,\"links\":[{\"href\":\"magnet:?xt=urn:btih:abcdef0123456789abcdef0123456789abcdef01\"}]}],\"cursor\":\"page-2\"}}",
+        "titles": [
+          "JSON Episode 1"
+        ],
+        "next": "page-2",
+        "linkKind": "magnet",
+        "linkCount": 1
+      },
+      {
+        "results": "{\"data\":{\"items\":[],\"cursor\":null}}",
+        "titles": []
+      }
+    ]
+  },
+  "sha256": "6120244d6624d71993b8ba64aaba07071d26d406890e74936e54e59371dfe105"
+}

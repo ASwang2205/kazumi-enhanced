@@ -1,0 +1,2230 @@
+{
+  "schema": 1,
+  "packageCount": 246,
+  "reviewCount": 3,
+  "packages": [
+    {
+      "name": "_fe_analyzer_shared",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "96.0.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "analyzer",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "10.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "ansicolor",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.0.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "antlr4",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "4.13.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "app_links",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "7.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "app_links_linux",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "app_links_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.0.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "app_links_web",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "archive",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "4.0.9",
+      "localNoticeFiles": [
+        "LICENSE",
+        "LICENSE-other.md"
+      ]
+    },
+    {
+      "name": "args",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.7.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "async",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.13.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "audio_service",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.18.18",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "audio_service_mpris",
+      "dependency": "direct main",
+      "revision": "5c8de436994fab2ab4326bc2bbefca7c660b95aa",
+      "source": "git",
+      "version": "1.0.0-beta.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "audio_service_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.1.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "audio_service_web",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.1.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "audio_service_win",
+      "dependency": "direct main",
+      "revision": "8ad650c6eb487208b9861d44755c8e58db061c88",
+      "source": "git",
+      "version": "0.0.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "audio_session",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.2.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "auto_injector",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "boolean_selector",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "build",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "4.0.6",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "build_config",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.3.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "build_daemon",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "4.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "build_runner",
+      "dependency": "direct dev",
+      "source": "hosted",
+      "version": "2.15.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "built_collection",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "5.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "built_value",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "8.12.6",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "cached_network_image",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "3.4.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "cached_network_image_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "4.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "cached_network_image_web",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.3.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "canvas_danmaku",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.3.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "characters",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.4.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "checked_yaml",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.0.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "cli_util",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.4.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "clock",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.1.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "code_assets",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "collection",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.19.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "connectivity_plus",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "6.1.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "connectivity_plus_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "console",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "4.1.0",
+      "localNoticeFiles": [
+        "LICENSE.md"
+      ]
+    },
+    {
+      "name": "convert",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.1.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "cookie_jar",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "4.0.9",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "cross_file",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.3.5+2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "crypto",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "3.0.7",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "csslib",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "cupertino_icons",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.0.9",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "dart_style",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.1.7",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "dbus",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.7.15",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "dio",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "5.11.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "dio_web_adapter",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "dlna_dart",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "dynamic_color",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.9.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "ech_http",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.2.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "equatable",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.0.8",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "expressions",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.5+3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "fake_async",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.3.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "ffi",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "file",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "7.0.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "file_picker",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "10.3.10",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "file_selector_linux",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.9.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "file_selector_macos",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.9.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "file_selector_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.7.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "file_selector_windows",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.9.3+5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "fixnum",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "fl_chart",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter",
+      "dependency": "direct main",
+      "source": "sdk",
+      "version": "0.0.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_cache_manager",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "3.4.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_displaymode",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.7.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_foreground_task",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "9.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_inappwebview_android",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.1.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_inappwebview_internal_annotations",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.3.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_inappwebview_ios",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.1.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_inappwebview_macos",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.1.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_inappwebview_platform_interface",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.3.0+1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_launcher_icons",
+      "dependency": "direct dev",
+      "source": "hosted",
+      "version": "0.14.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_lints",
+      "dependency": "direct dev",
+      "source": "hosted",
+      "version": "6.0.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_localizations",
+      "dependency": "direct main",
+      "source": "sdk",
+      "version": "0.0.0",
+      "localNoticeFiles": [],
+      "issue": "no root license or notice file; review upstream"
+    },
+    {
+      "name": "flutter_mobx",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.3.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_modular",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "7.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_native_splash",
+      "dependency": "direct dev",
+      "source": "hosted",
+      "version": "2.4.7",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_plugin_android_lifecycle",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.0.34",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_rating_bar",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "4.0.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_svg",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.3.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_test",
+      "dependency": "direct dev",
+      "source": "sdk",
+      "version": "0.0.0",
+      "localNoticeFiles": [],
+      "issue": "no root license or notice file; review upstream"
+    },
+    {
+      "name": "flutter_volume_controller",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.0.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "flutter_web_plugins",
+      "dependency": "transitive",
+      "source": "sdk",
+      "version": "0.0.0",
+      "localNoticeFiles": [],
+      "issue": "no root license or notice file; review upstream"
+    },
+    {
+      "name": "get_it",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "9.2.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "glob",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "graphs",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.3.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "hive_ce",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.19.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "hive_ce_flutter",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.3.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "hive_ce_generator",
+      "dependency": "direct dev",
+      "source": "hosted",
+      "version": "1.11.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "hooks",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "html",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.15.6",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "http",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.6.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "http_multi_server",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "http_parser",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "4.1.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "image",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "4.8.0",
+      "localNoticeFiles": [
+        "LICENSE",
+        "LICENSE-other.md"
+      ]
+    },
+    {
+      "name": "image_picker",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "image_picker_android",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.8.13+17",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "image_picker_for_web",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "image_picker_ios",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.8.13+6",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "image_picker_linux",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "image_picker_macos",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.2+1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "image_picker_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.11.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "image_picker_windows",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "intl",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.20.3",
+      "localNoticeFiles": [
+        "LICENSE",
+        "PATENTS"
+      ]
+    },
+    {
+      "name": "io",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "iregexp",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "isolate_channel",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.6.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "jni",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "jni_flutter",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "js",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.7.2",
+      "localNoticeFiles": [
+        "LICENSE",
+        "PATENTS"
+      ]
+    },
+    {
+      "name": "json_annotation",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "4.12.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "json_path",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.9.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "leak_tracker",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "11.0.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "leak_tracker_flutter_testing",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.0.10",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "leak_tracker_testing",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.0.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "lints",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "6.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "listen",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "logger",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.7.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "logging",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.3.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "logging_appenders",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.4.0+1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "macos_secure_bookmarks",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.2.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "matcher",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.12.20",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "material_color_utilities",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.13.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "material_new_shapes",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.0.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "maybe_just_nothing",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.6.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "media_kit",
+      "dependency": "direct main",
+      "revision": "733f5d6b87fdec8773bd13b89225cbd54df2ccc3",
+      "source": "git",
+      "version": "1.1.11",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "media_kit_video",
+      "dependency": "direct main",
+      "revision": "733f5d6b87fdec8773bd13b89225cbd54df2ccc3",
+      "source": "git",
+      "version": "1.2.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "menu_base",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "meta",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.19.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "mime",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.0.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "mobx",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.6.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "mobx_codegen",
+      "dependency": "direct dev",
+      "source": "hosted",
+      "version": "2.7.7",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "msix",
+      "dependency": "direct dev",
+      "source": "hosted",
+      "version": "3.16.13",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "native_toolchain_c",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.19.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "nested",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "nm",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.5.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "objective_c",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "9.6.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "octo_image",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "open_filex",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "4.7.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "os_detect",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.0.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "package_config",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "package_info_plus",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "8.3.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "package_info_plus_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.2.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "path",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.9.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "path_parsing",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "path_provider",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.1.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "path_provider_android",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.3.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "path_provider_foundation",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.6.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "path_provider_linux",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.2.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "path_provider_platform_interface",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.1.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "path_provider_windows",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.3.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "petitparser",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "7.0.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "photo_view",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.15.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "platform",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.1.6",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "plugin_platform_interface",
+      "dependency": "direct dev",
+      "source": "hosted",
+      "version": "2.1.8",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "pool",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.5.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "posix",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "6.5.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "process",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "5.0.6",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "provider",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "6.1.5+1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "pub_semver",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "pubspec_parse",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.5.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "quiver",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.2.2",
+      "localNoticeFiles": [
+        "LICENSE",
+        "NOTICE",
+        "PATENTS"
+      ]
+    },
+    {
+      "name": "record_use",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "rfc_6901",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "rxdart",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.28.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "safe_local_storage",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.0.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "saver_gallery",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "4.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_brightness_android",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.1.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_brightness_ios",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.1.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_brightness_ohos",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.1.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_brightness_platform_interface",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_retriever",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_retriever_linux",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_retriever_macos",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_retriever_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "screen_retriever_windows",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "scrollview_observer",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.26.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shared_preferences",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.5.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shared_preferences_android",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.23",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shared_preferences_foundation",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.5.6",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shared_preferences_linux",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shared_preferences_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shared_preferences_web",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shared_preferences_windows",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shelf",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.4.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shelf_web_socket",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.0.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "shortid",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.1.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "skeletonizer",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.1.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sky_engine",
+      "dependency": "transitive",
+      "source": "sdk",
+      "version": "0.0.0",
+      "localNoticeFiles": [
+        "license"
+      ]
+    },
+    {
+      "name": "source_gen",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "4.2.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "source_helper",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.3.12",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "source_span",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.10.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sqflite",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.4.2+1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sqflite_android",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.2+3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sqflite_common",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.5.8",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sqflite_common_ffi",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.3.6",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sqflite_darwin",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sqflite_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "sqlite3",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "2.9.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "stack_trace",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.12.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "stream_channel",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "stream_transform",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "string_scanner",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.4.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "synchronized",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "3.4.0+1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "term_glyph",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "test_api",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.7.14",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "tray_manager",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.5.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "typed_data",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.4.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "universal_io",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.3.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "universal_platform",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "upgrader",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "12.5.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "uri_parser",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.0.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "url_launcher",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "6.3.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "url_launcher_android",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "6.3.29",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "url_launcher_ios",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "6.4.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "url_launcher_linux",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "url_launcher_macos",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.2.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "url_launcher_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.3.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "url_launcher_web",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "url_launcher_windows",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.1.5",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "uuid",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "4.5.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vector_graphics",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vector_graphics_codec",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.1.13",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vector_graphics_compiler",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.2.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vector_math",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.4.4",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "version",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.0.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "vm_service",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "15.2.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "wakelock_plus",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.3.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "wakelock_plus_ohos",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "0.0.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "wakelock_plus_platform_interface",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.5.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "watcher",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.2.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "web",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.1.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "web_socket",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.0.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "web_socket_channel",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.0.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "webdav_client",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "1.2.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "webkit_webview",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.1.2",
+      "localNoticeFiles": [
+        "LICENSE",
+        "NOTICE"
+      ]
+    },
+    {
+      "name": "webview_windows",
+      "dependency": "direct main",
+      "revision": "742668be8b0ff3c6990431d5cd89c4fd521b598c",
+      "source": "git",
+      "version": "0.4.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "win32",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "5.15.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "window_manager",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "0.5.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "xdg_directories",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "1.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "xml",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "6.6.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "xpath_selector",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "3.0.2",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "xpath_selector_html_parser",
+      "dependency": "direct main",
+      "source": "hosted",
+      "version": "3.0.1",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "yaml",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "3.1.3",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    },
+    {
+      "name": "yaml_writer",
+      "dependency": "transitive",
+      "source": "hosted",
+      "version": "2.1.0",
+      "localNoticeFiles": [
+        "LICENSE"
+      ]
+    }
+  ]
+}
