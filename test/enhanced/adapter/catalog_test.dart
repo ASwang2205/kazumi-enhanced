@@ -5,6 +5,7 @@ import 'package:kazumi/enhanced/adapter/crawler.dart';
 import 'package:kazumi/enhanced/adapter/manager.dart';
 import 'package:kazumi/enhanced/adapter/safe_http.dart';
 import 'package:kazumi/enhanced/core.dart';
+import 'package:kazumi/services/network/system_proxy_service.dart';
 import 'package:sqflite_common_ffi/sqflite_ffi.dart';
 
 class _LocalCatalog extends AdapterHttp {
@@ -44,6 +45,7 @@ class _LocalCatalog extends AdapterHttp {
 void main() {
   final dir = Platform.environment['KE_TEST_CATALOG'];
   final remote = Platform.environment['KE_TEST_REMOTE'];
+  final local = Platform.environment['KE_TEST_PACKAGE'];
   test(
     'user catalog: verify, install disabled, enable, paginate, resolve, disable',
     () async {
@@ -95,7 +97,7 @@ void main() {
     skip: dir == null,
   );
   test(
-    'optional live HTTPS catalog: app verifies package and fixtures without fetching media',
+    'optional live checks using a local package or HTTPS catalog without fetching media',
     () async {
       sqfliteFfiInit();
       final store = EnhancedStore(
@@ -104,21 +106,37 @@ void main() {
       );
       addTearDown(store.close);
       final manager = TorrentAdapterManager(store: store);
-      final repo = AdapterRepository.parse(remote!);
-      final version = (await manager.readRepository(repo)).single;
-      final preview = await manager.previewVersion(version);
+      final preview = local != null
+          ? await manager.previewFile(await File(local).readAsBytes())
+          : await manager.previewVersion(
+              (await manager.readRepository(
+                AdapterRepository.parse(remote!),
+              )).single,
+            );
+      final version = preview.package;
       expect(preview.offline.passed, isTrue);
       await manager.install(preview, allowNewOrigins: true, allowNewData: true);
       expect((await manager.installations()).single.enabled, isFalse);
       if (Platform.environment['KE_TEST_SITE'] == '1') {
+        if (Platform.environment['KE_TEST_PROXY'] == '1') {
+          SystemProxyService.refresh();
+          await manager.setSystemProxy(version.id, true);
+        }
         final check = await manager.test(version.id, online: true);
         expect(
           check.passed,
           isTrue,
           reason: '${check.stage}: ${check.message}',
         );
+        await manager.setEnabled(version.id, true);
+        final source = (await manager.enabledSources()).single;
+        final page = await source.search(preview.package.smokeQuery);
+        expect(page.items, isNotEmpty);
+        expect(page.items.first.resourceLocator, isNull);
+        await source.getDetails(page.items.first.candidateId);
+        await manager.checkAutomaticUpdates();
       }
     },
-    skip: remote == null,
+    skip: remote == null && local == null,
   );
 }

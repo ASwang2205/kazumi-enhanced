@@ -3,6 +3,8 @@ import 'dart:convert';
 import 'dart:io';
 import 'dart:typed_data';
 
+import 'package:flutter/services.dart' show MethodChannel;
+
 enum AdapterFailureKind {
   policy,
   network,
@@ -209,11 +211,64 @@ typedef AdapterTcpConnect =
     Future<ConnectionTask<Socket>> Function(InternetAddress address, int port);
 
 class AdapterHttp {
-  AdapterHttp({AdapterDnsLookup? lookup, AdapterTcpConnect? connect})
-    : _lookup = lookup ?? InternetAddress.lookup,
-      _connect = connect ?? Socket.startConnect;
+  AdapterHttp({
+    AdapterDnsLookup? lookup,
+    AdapterTcpConnect? connect,
+    Future<bool> Function(InternetAddress)? vpnRoute,
+    String Function(Uri)? systemProxy,
+  }) : _lookup = lookup ?? InternetAddress.lookup,
+       _vpnRoute = vpnRoute ?? _androidVpnRoute,
+       _systemProxy = systemProxy,
+       _connect = connect ?? Socket.startConnect;
   final AdapterDnsLookup _lookup;
+  final Future<bool> Function(InternetAddress) _vpnRoute;
   final AdapterTcpConnect _connect;
+  // Set only from application-owned configuration. Adapter JSON cannot
+  // enable proxying, set a proxy endpoint, or override TLS verification.
+  final String Function(Uri)? _systemProxy;
+
+  int? _proxyPort(Uri target) {
+    final route = _systemProxy;
+    if (route == null) return null;
+    if (target.scheme != 'https') {
+      throw const AdapterFailure(
+        AdapterFailureKind.policy,
+        '系统代理',
+        '仅支持 HTTPS 站点',
+      );
+    }
+    final match = RegExp(
+      r'^PROXY (?:127[.]0[.]0[.]1|localhost):([0-9]{1,5})$',
+    ).firstMatch(route(target));
+    final port = match == null ? null : int.tryParse(match[1]!);
+    if (port == null || port < 1 || port > 65535) {
+      throw const AdapterFailure(
+        AdapterFailureKind.policy,
+        '系统代理',
+        '未检测到可用的本机 HTTP 代理或该域名已被排除，请检查 Windows 代理设置',
+      );
+    }
+    return port;
+  }
+
+  // A VPN can synthesize DNS in the benchmark range. Never mark those IPs
+  // public: approval is per HTTPS hop, per address, and never cached.
+  static bool _isFakeDnsRange(InternetAddress address) {
+    final b = address.rawAddress;
+    return b.length == 4 && b[0] == 198 && (b[1] == 18 || b[1] == 19);
+  }
+
+  static Future<bool> _androidVpnRoute(InternetAddress address) async {
+    if (!Platform.isAndroid) return false;
+    try {
+      return await const MethodChannel(
+            'app.kazumi.enhanced/network',
+          ).invokeMethod<bool>('vpnRoute', address.rawAddress) ==
+          true;
+    } catch (_) {
+      return false;
+    }
+  }
 
   static bool isPublicAddress(InternetAddress address) {
     final a = address.rawAddress;
@@ -299,6 +354,7 @@ class AdapterHttp {
           stage,
           maxBytes,
           cancellation,
+          attempt,
         );
       } on AdapterFailure catch (error) {
         cancellation.check(stage);
@@ -351,12 +407,12 @@ class AdapterHttp {
     String stage,
     int maxBytes,
     AdapterCancel cancel,
+    int attempt,
   ) async {
     final client = HttpClient()
       ..autoUncompress = true
       ..connectionTimeout = timeout;
-    // Disable implicit system proxies; sockets below connect to validated IPs only.
-    client.findProxy = (_) => 'DIRECT';
+    // No ambient proxy selection. Re-evaluate an approved route on every hop.
     try {
       return await _controlled(
         () async {
@@ -373,22 +429,59 @@ class AdapterHttp {
                 '目标域名无可用地址',
               );
             }
-            if (addresses.any((a) => !isPublicAddress(a))) {
-              throw AdapterFailure(
-                AdapterFailureKind.policy,
-                stage,
-                '目标域名返回非公共地址',
-              );
+            final localPort = _proxyPort(target);
+            final special = addresses
+                .where((a) => !isPublicAddress(a))
+                .toList();
+            if (special.isNotEmpty) {
+              if (target.scheme != 'https' || !special.every(_isFakeDnsRange)) {
+                throw AdapterFailure(
+                  AdapterFailureKind.policy,
+                  stage,
+                  '目标域名返回非公共地址，请检查 DNS 或 VPN 分流设置',
+                );
+              }
+              // CONNECT dials only the approved loopback proxy, never this IP.
+              if (localPort == null) {
+                for (final address in special) {
+                  if (!await _vpnRoute(address)) {
+                    throw AdapterFailure(
+                      AdapterFailureKind.policy,
+                      stage,
+                      '未确认 VPN 接管虚拟地址，请将本应用加入 VPN 或改用真实 IP 解析',
+                    );
+                  }
+                  cancel.check(stage);
+                }
+              }
             }
             final pinnedHost = target.host;
             final pinnedPort = target.port;
             final pinnedScheme = target.scheme;
+            client.findProxy = (_) =>
+                localPort == null ? 'DIRECT' : 'PROXY 127.0.0.1:$localPort';
             // Keep the original URI for Host, SNI and certificate verification.
-            final pinned = addresses.firstWhere(
-              (a) => a.type == InternetAddressType.IPv4,
-              orElse: () => addresses.first,
-            );
+            final ipv4 = addresses
+                .where((a) => a.type == InternetAddressType.IPv4)
+                .toList();
+            final pool = ipv4.isEmpty ? addresses : ipv4;
+            final pinned = pool[attempt % pool.length];
             client.connectionFactory = (url, proxyHost, proxyPort) {
+              if (localPort != null) {
+                // HttpClient performs CONNECT to the exact authorized host and
+                // verifies the origin certificate. DNS at the tunnel exit is
+                // controlled by the user-approved local proxy, not by this app.
+                if (proxyHost != '127.0.0.1' ||
+                    proxyPort != localPort ||
+                    url.origin != target.origin) {
+                  throw AdapterFailure(
+                    AdapterFailureKind.policy,
+                    stage,
+                    '代理连接目标不匹配',
+                  );
+                }
+                return _connect(InternetAddress.loopbackIPv4, localPort);
+              }
               if (proxyHost != null ||
                   proxyPort != null ||
                   url.host != pinnedHost ||

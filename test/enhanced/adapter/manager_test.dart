@@ -133,6 +133,30 @@ void main() {
   );
 
   test(
+    'proxy consent persists per installation, invalidates old sources and is removed on uninstall',
+    () async {
+      final preview = await manager.previewFile(package('1.0.0'));
+      await manager.install(
+        preview,
+        allowNewOrigins: true,
+        allowNewData: true,
+        enable: true,
+      );
+      final first = (await manager.enabledSources()).single as TorrentAdapter;
+      expect((await manager.installations()).single.useSystemProxy, isFalse);
+      await manager.setSystemProxy(first.sourceId, true);
+      expect(first.cancellation.isCancelled, isTrue);
+      final changed = (await manager.enabledSources()).single as TorrentAdapter;
+      expect(changed.crawler, same(manager.proxyCrawler));
+      expect((await manager.installations()).single.useSystemProxy, isTrue);
+      await manager.setEnabled(first.sourceId, false);
+      expect((await manager.installations()).single.useSystemProxy, isTrue);
+      await manager.remove(first.sourceId);
+      await manager.install(preview, allowNewOrigins: true, allowNewData: true);
+      expect((await manager.installations()).single.useSystemProxy, isFalse);
+    },
+  );
+  test(
     'an update must pass online checks; success retains the previous version',
     () async {
       final pending = await manager.previewFile(package('1.0.0'));

@@ -410,6 +410,53 @@ class _AdapterPaneState extends State<AdapterPane> {
                             await _reload();
                           }),
                   ),
+                  if (Platform.isWindows &&
+                      installed.package.network.origins.every(
+                        (s) => s.startsWith('https://'),
+                      ))
+                    SwitchListTile(
+                      title: const Text('本站使用 Windows 系统代理'),
+                      subtitle: Text(
+                        installed.useSystemProxy
+                            ? '已启用 · 使用本机 HTTP 代理，代理不可用时不回退直连'
+                            : '默认直连。搜索超时时，可启用本机代理并重新测试。',
+                      ),
+                      value: installed.useSystemProxy,
+                      onChanged: busy
+                          ? null
+                          : (enabled) => _run('更改本站代理', (cancel) async {
+                              if (enabled &&
+                                  !await _confirm(
+                                    '仅为此站启用系统代理？',
+                                    Text(
+                                      '适用域名：${installed.package.network.origins.join('、')}\n\n使用 Windows 配置的本机 HTTP 代理进行 HTTPS 检索和详情请求。代理可见域名并负责出口解析。仅在信任代理时开启。不会改变仓库下载、其他站点或 BT 传输。',
+                                    ),
+                                    '启用并测试',
+                                  ))
+                                return;
+                              await _manager.setSystemProxy(
+                                installed.package.id,
+                                enabled,
+                              );
+                              await _reload();
+                              if (!mounted || cancel.isCancelled) return;
+                              if (enabled && installed.enabled) {
+                                final check = await _manager.test(
+                                  installed.package.id,
+                                  online: true,
+                                  cancel: cancel,
+                                );
+                                await _reload();
+                                _notify(
+                                  check.passed
+                                      ? '本站代理测试通过，请重新搜索'
+                                      : '${check.stage}：${check.message}',
+                                );
+                              } else {
+                                _notify(enabled ? '已保存本站代理，请打开站点开关' : '已切换到直连');
+                              }
+                            }),
+                    ),
                   ListTile(
                     dense: true,
                     title: Text(_report('离线', installed.offline)),

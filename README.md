@@ -2,7 +2,7 @@
 
 <img src="assets/images/logo/logo_rounded.png" width="112" alt="Kazumi Enhanced">
 
-**Android / Windows x64 · 2.5.1-enhanced.2 · 源码预发布**
+**Android / Windows x64 · 2.5.1-enhanced.4 · 源码预发布**
 
 基于 [Predidit/Kazumi](https://github.com/Predidit/Kazumi/tree/2378aa6104338b9a68ff518732d08178467eb6ca) 的独立 GPL-3.0 分叉，修改日期 2026-12-25，非上游官方版本。沿用规则、弹幕、原播放器和 Syncplay，增加可独立使用的本地媒体库和可选下载模块。
 

@@ -37,6 +37,7 @@ class MainActivity: AudioServiceActivity() {
     private val STORAGE_CHANNEL = "com.predidit.kazumi/storage"
     private val PIP_CHANNEL = "com.predidit.kazumi/pip"
     private var intentChannel: MethodChannel? = null
+    private var networkChannel: MethodChannel? = null
     private var pipChannel: MethodChannel? = null
     private var downloadDirectoryChannel: MethodChannel? = null
     private var downloadDirectoryHandler: DownloadDirectoryHandler? = null
@@ -112,6 +113,15 @@ class MainActivity: AudioServiceActivity() {
     override fun configureFlutterEngine(@NonNull flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
         val messenger = flutterEngine.dartExecutor.binaryMessenger
+        networkChannel = MethodChannel(messenger, "app.kazumi.enhanced/network").also { channel ->
+            channel.setMethodCallHandler { call, result ->
+                if (call.method == "vpnRoute") {
+                    result.success(runCatching { routesThroughVpn(call.arguments as? ByteArray) }.getOrDefault(false))
+                } else {
+                    result.notImplemented()
+                }
+            }
+        }
         // A failed optional module must not prevent the original player from starting.
         libraryBridge = runCatching { LibraryBridge(this, messenger) }.getOrNull()
         torrentBridge = runCatching { TorrentBridge(this, messenger) }.getOrNull()
@@ -188,7 +198,26 @@ class MainActivity: AudioServiceActivity() {
         }
     }
 
+    // Only inspect the active network for this UID. A VPN icon alone does not
+    // mean that split tunnelling includes the given synthetic destination.
+    private fun routesThroughVpn(bytes: ByteArray?): Boolean {
+        if (bytes == null || bytes.size != 4 || (bytes[0].toInt() and 255) != 198 ||
+            bytes[1].toInt() !in 18..19) return false
+        val target = java.net.InetAddress.getByAddress(bytes)
+        val cm = getSystemService(android.net.ConnectivityManager::class.java) ?: return false
+        val network = cm.activeNetwork ?: return false
+        val caps = cm.getNetworkCapabilities(network) ?: return false
+        if (!caps.hasTransport(android.net.NetworkCapabilities.TRANSPORT_VPN)) return false
+        val link = cm.getLinkProperties(network) ?: return false
+        val best = link.routes.filter { it.matches(target) }
+            .maxByOrNull { it.destination.prefixLength } ?: return false
+        if (Build.VERSION.SDK_INT >= 33 && best.type != android.net.RouteInfo.RTN_UNICAST) return false
+        return cm.activeNetwork == network
+    }
+
     override fun cleanUpFlutterEngine(flutterEngine: FlutterEngine) {
+        networkChannel?.setMethodCallHandler(null)
+        networkChannel = null
         libraryBridge?.dispose()
         libraryBridge = null
         torrentBridge?.close()

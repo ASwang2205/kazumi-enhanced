@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'dart:typed_data';
 import 'package:crypto/crypto.dart';
 import 'package:kazumi/enhanced/core.dart';
+import 'package:kazumi/services/network/system_proxy_service.dart';
 import 'package:synchronized/synchronized.dart';
 import 'crawler.dart';
 import 'package.dart';
@@ -18,6 +19,7 @@ final class AdapterInstallation {
   const AdapterInstallation({
     required this.package,
     required this.enabled,
+    this.useSystemProxy = false,
     this.repository,
     this.previous,
     this.previousRepository,
@@ -27,6 +29,7 @@ final class AdapterInstallation {
   final TorrentAdapterPackage package;
   final TorrentAdapterPackage? previous;
   final bool enabled;
+  final bool useSystemProxy;
   final AdapterRepository? repository, previousRepository;
   final AdapterTestReport? offline, online;
   bool get canRollback => previous != null;
@@ -35,6 +38,7 @@ final class AdapterInstallation {
     'id': package.id,
     'package': package.document,
     'enabled': enabled,
+    'useSystemProxy': useSystemProxy,
     'previous': previous?.document,
     'repository': repository?.uri.toString(),
     'previousRepository': previousRepository?.uri.toString(),
@@ -68,6 +72,7 @@ final class AdapterInstallation {
     return AdapterInstallation(
       package: pkg,
       enabled: value['enabled'] == true,
+      useSystemProxy: value['useSystemProxy'] == true,
       previous: previous,
       repository: repository,
       previousRepository: previousRepository,
@@ -143,6 +148,12 @@ final class TorrentAdapterManager {
   static final instance = TorrentAdapterManager();
   final EnhancedStore store;
   final CrawlerEngine crawler;
+  late final CrawlerEngine proxyCrawler = CrawlerEngine(
+    http: AdapterHttp(systemProxy: SystemProxyService.findProxy),
+  );
+  CrawlerEngine _route(bool proxy) => proxy ? proxyCrawler : crawler;
+  TorrentAdapterTester _tester(bool proxy) =>
+      proxy ? TorrentAdapterTester(crawler: proxyCrawler) : tester;
   late final TorrentAdapterTester tester;
   final _active = <String, TorrentAdapter>{};
   final _lock = Lock();
@@ -192,9 +203,12 @@ final class TorrentAdapterManager {
         final pkg = installation.package;
         valid.add(pkg.id);
         var source = _active[pkg.id];
-        if (source == null || source.package.digest != pkg.digest) {
+        final route = _route(installation.useSystemProxy);
+        if (source == null ||
+            source.package.digest != pkg.digest ||
+            !identical(source.crawler, route)) {
           source?.close();
-          _active[pkg.id] = source = TorrentAdapter(pkg, crawler);
+          _active[pkg.id] = source = TorrentAdapter(pkg, route);
         }
         sources.add(source);
       }
@@ -224,7 +238,7 @@ final class TorrentAdapterManager {
         '须从启用的适配器明确选择 HTTPS 种子结果',
       );
     }
-    final response = await crawler.http.get(
+    final response = await source.crawler.http.get(
       uri,
       source.package.network,
       stage: '种子请求',
@@ -250,10 +264,11 @@ final class TorrentAdapterManager {
     AdapterRepositoryVersion version, {
     AdapterCancel? cancel,
   }) async {
-    final response = await crawler.http.get(
+    final response = await crawler.http.request(
       version._download,
       version.repository.network,
       stage: '仓库包下载',
+      retries: 2,
       maxBytes: TorrentAdapterPackage.maxPackageBytes,
       cancel: cancel,
     );
@@ -328,8 +343,17 @@ final class TorrentAdapterManager {
       );
     }
     final pkg = preview.package;
+    final old = await _installed(pkg.id);
+    final useProxy = old?.useSystemProxy == true && !preview.expandsPermissions;
+    if (old?.useSystemProxy == true && preview.expandsPermissions) {
+      throw const AdapterFailure(
+        AdapterFailureKind.policy,
+        '更新',
+        '更新扩大了权限，请先关闭本站代理并重新审核',
+      );
+    }
     final online = preview.isUpdate
-        ? await tester.online(pkg, cancel: cancel)
+        ? await _tester(useProxy).online(pkg, cancel: cancel)
         : null;
     if (online != null && !online.passed) {
       throw AdapterFailure(online.kind!, online.stage, online.message);
@@ -348,12 +372,14 @@ final class TorrentAdapterManager {
         );
       }
       final previous = await _installed(pkg.id);
-      if (preview.previousDigest != previous?.package.digest) {
+      if (preview.previousDigest != previous?.package.digest ||
+          old?.useSystemProxy != previous?.useSystemProxy) {
         invalidAdapter('当前安装在确认前发生变化，请重新预览');
       }
       final installation = AdapterInstallation(
         package: pkg,
         enabled: previous?.enabled ?? enable,
+        useSystemProxy: useProxy,
         previous: previous?.package,
         repository: preview.repository,
         previousRepository: previous?.repository,
@@ -375,6 +401,27 @@ final class TorrentAdapterManager {
       _invalidate(pkg.id);
     });
   }
+
+  Future<void> setSystemProxy(String id, bool enabled) =>
+      _lock.synchronized(() async {
+        final current = await _installed(id);
+        if (current == null) invalidAdapter('适配器不存在或不能验证');
+        if (current.useSystemProxy == enabled) return;
+        if (enabled &&
+            current.package.network.origins.any(
+              (o) => !o.startsWith('https://'),
+            )) {
+          invalidAdapter('仅全 HTTPS 适配器可使用本机代理');
+        }
+        await store.transaction((tx) async {
+          await tx.put(_packages, id, {
+            ...current._json(),
+            'useSystemProxy': enabled,
+          });
+          await tx.remove(_tests, id);
+        });
+        _invalidate(id);
+      });
 
   Future<void> setEnabled(String id, bool enabled) => _lock.synchronized(
     () async {
@@ -427,11 +474,13 @@ final class TorrentAdapterManager {
     if (installation == null) invalidAdapter('适配器不存在或不能验证');
     final pkg = installation.package;
     final report = online
-        ? await tester.online(pkg, cancel: cancel)
+        ? await _tester(installation.useSystemProxy).online(pkg, cancel: cancel)
         : tester.offline(pkg);
     return _lock.synchronized(() async {
       final current = await _installed(id);
-      if (current?.package.digest != pkg.digest) invalidAdapter('测试时安装已变化，请重试');
+      if (current?.package.digest != pkg.digest ||
+          current?.useSystemProxy != installation.useSystemProxy)
+        invalidAdapter('测试时安装或代理已变化，请重试');
       final result = report.retainSuccess(
         online ? current?.online : current?.offline,
       );
@@ -490,10 +539,11 @@ final class TorrentAdapterManager {
     AdapterRepository repository, {
     AdapterCancel? cancel,
   }) async {
-    final response = await crawler.http.get(
+    final response = await crawler.http.request(
       repository.uri,
       repository.network,
       stage: '仓库清单',
+      retries: 2,
       maxBytes: 256 * 1024,
       cancel: cancel,
     );

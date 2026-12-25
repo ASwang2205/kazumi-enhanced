@@ -1,7 +1,7 @@
 name: kazumi
 description: "Kazumi Enhanced · 本地优先的 Android / Windows 追番播放器"
 publish_to: "none"
-version: 2.5.1-enhanced.2+2050102
+version: 2.5.1-enhanced.4+2050104
 
 environment:
   sdk: ">=3.10.0 <4.0.0"
